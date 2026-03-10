@@ -1,0 +1,61 @@
+#sidebar {
+    transform: translateX(-100%);
+    width: 250px;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgb(155, 198, 155);
+    transition: transform 0.3s ease;
+    padding-top: 5%;
+}
+.sidebar-menu-list {
+    color: white;
+    padding: 5px;
+}
+.sidebar-menu {
+    background-color: rgb(155, 198, 155); 
+    padding-left: 2%;
+
+}
+.sidebar-menu:hover {
+    color: red;
+}
+#sidebarToggle {
+    position: absolute;
+    top: 10px;
+    left: 75px;
+    z-index: 999;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+#sidebarClose {
+    position: absolute;
+    top: 10px;
+    left: 16%;
+    z-index: 999;
+    cursor: pointer;
+    display: none;
+}
+
+.content-wrapper {
+    margin-left: 0;
+    transition: margin-left 0.3s ease;
+}
+
+.content {
+    padding-top: 20px;
+    margin-left: 0;
+}
+
+/* Adjustments for smaller screens */
+@media (max-width: 768px) {
+    #sidebar {
+        width: 0;
+    }
+
+    .content-wrapper {
+        margin-left: 0;
+    }
+}

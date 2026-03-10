@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Rules;
+
+use Closure;
+use Illuminate\Contracts\Validation\Rule;
+
+class BdPhoneVerificationRule implements Rule
+{
+    protected $alias = 'bdPhone';
+
+    public function __toString()
+    {
+        return $this->alias;
+    }
+
+    /**
+     * Determine if the validation rule passes.
+     *
+     * @param  string  $attribute
+     * @param  mixed  $value
+     * @return bool
+     */
+    public function passes($attribute, $value, $parameters = [], $validator = null)
+    {
+        $pattern = "/^(?:\+88|88)?(01[3-9]\d{8})$/";
+        try {
+            return preg_match($pattern, $value);
+        } catch (\Exception $e) {
+            return false;
+        }
+    }
+
+    /**
+     * Get the validation error message.
+     *
+     * @return string
+     */
+    public function message()
+    {
+        return 'The :attribute number is not valid. Please enter a valid Bangladeshi phone number.';
+    }
+}
